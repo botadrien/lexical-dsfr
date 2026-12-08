@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lexical × DSFR — POC Alerte</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.0/dist/dsfr.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.0/dist/utility/utility.min.css"
+    />
+  </head>
+  <body>
+    <main class="fr-container fr-py-6w">
+      <h1>Lexical × DSFR — POC du composant Alerte</h1>
+      <p class="fr-text--sm">
+        Tapez <kbd>/</kbd> dans l'éditeur pour insérer une alerte. Le bloc
+        <code>fr-alert</code> est un vrai nœud Lexical : le contenu est éditable
+        inline. Cliquez sur le picto à gauche du bloc pour cycler la sévérité
+        (info → success → warning → error).
+      </p>
+
+      <div class="fr-btns-group fr-btns-group--inline-sm fr-mb-2w">
+        <button id="insert-alert" class="fr-btn fr-btn--sm" type="button">
+          Insérer une alerte
+        </button>
+        <button id="show-markdown" class="fr-btn fr-btn--secondary fr-btn--sm" type="button">
+          Voir le markdown
+        </button>
+        <button id="load-markdown" class="fr-btn fr-btn--secondary fr-btn--sm" type="button">
+          Charger le markdown de démo
+        </button>
+        <button id="reset" class="fr-btn fr-btn--tertiary fr-btn--sm" type="button">
+          Reset
+        </button>
+      </div>
+
+      <div class="fr-grid-row fr-grid-row--gutters">
+        <div class="fr-col-12 fr-col-md-7">
+          <h2 class="fr-h6">Éditeur</h2>
+          <div
+            id="editor"
+            contenteditable="true"
+            class="fr-input"
+            aria-label="Éditeur de démonstration"
+          ></div>
+        </div>
+        <div class="fr-col-12 fr-col-md-5">
+          <h2 class="fr-h6">Markdown exporté</h2>
+          <pre
+            id="markdown-output"
+            class="fr-p-2w"
+            aria-label="Markdown exporté en direct"
+          ></pre>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.0/dist/dsfr.module.min.js"
+    ></script>
+  </body>
+</html>

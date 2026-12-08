@@ -1,0 +1,62 @@
+/* --- Layout démo : éditeur et markdown bien séparés, côte à côte --- */
+
+#editor {
+  min-height: 24rem;
+  padding: 1rem;
+  background: var(--background-default-grey);
+  outline: none;
+}
+
+#markdown-output {
+  min-height: 24rem;
+  max-height: 32rem;
+  overflow: auto;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.875rem;
+  background: var(--background-contrast-grey);
+}
+
+/* --- Menu slash (équivalent vanilla du TypeaheadMenuPlugin) --- */
+
+.dsfr-slash-menu {
+  position: absolute;
+  z-index: 100;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  min-width: 18rem;
+  max-width: 24rem;
+  background: var(--background-default-grey);
+  border: 1px solid var(--border-default-grey);
+  border-radius: 0.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.dsfr-slash-menu[hidden] {
+  display: none;
+}
+
+.dsfr-slash-menu li {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.dsfr-slash-menu li[aria-selected="true"] {
+  background: var(--background-contrast-grey);
+}
+
+.dsfr-slash-menu__title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.dsfr-slash-menu__desc {
+  display: block;
+  color: var(--text-mention-grey);
+  font-size: 0.75rem;
+}

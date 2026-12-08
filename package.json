@@ -1,0 +1,27 @@
+{
+  "name": "lexical-dsfr",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "POC : composants DSFR (alerte, etc.) comme nœuds Lexical custom WYSIWYG",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lexical/html": "0.54.0",
+    "@lexical/markdown": "0.54.0",
+    "@lexical/rich-text": "0.54.0",
+    "lexical": "0.54.0",
+    "markdown-it": "^14.1.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.0",
+    "happy-dom": "^15.11.6",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}
