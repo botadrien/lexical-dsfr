@@ -109,10 +109,12 @@ figure.fr-quote.dsfr-quote--has-image::after {
 /* garde le DSFR intact ; ici on adapte seulement l'apparence WYSIWYG. */
 /* ------------------------------------------------------------------ */
 
-/* Citation : le DSFR pose le picto quote en :before ET :after → on n'en
-   garde qu'un dans l'éditeur, et on réduit le padding. */
+/* Citation : le DSFR centre le contenu de .fr-quote (text-align:center prévu
+   pour blockquote/figcaption) → à gauche dans l'éditeur, picto unique en
+   :before, :after masqué, padding réduit. */
 #editor .fr-quote {
   padding: 0.5rem 0.75rem 1rem;
+  text-align: left;
 }
 
 #editor .fr-quote::after {
@@ -156,6 +158,16 @@ figure.fr-quote.dsfr-quote--has-image::after {
 #editor section.fr-accordion > p:not(:first-child) {
   margin: 0;
   padding: 1rem 1rem 1.5rem;
+}
+
+/* Accordéon replié (état éditeur uniquement, non stocké en markdown) :
+   seul le titre-bouton reste visible, chevron retourné. */
+#editor section.fr-accordion.dsfr-accordion--collapsed > p:not(:first-child) {
+  display: none;
+}
+
+#editor section.fr-accordion.dsfr-accordion--collapsed > p:first-child::after {
+  transform: rotate(-180deg);
 }
 
 /* Encadré : le titre (1ᵉʳ paragraphe) reprend la taille du fr-callout__title. */

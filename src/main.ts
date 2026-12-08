@@ -12,6 +12,7 @@ import {
 import { convertFromMarkdown, convertToMarkdown } from "./transformers/dsfrTransformers";
 import { BlockToolsOverlay } from "./ui/blockToolsOverlay";
 import { SlashCommandMenu } from "./ui/slashCommandMenu";
+import { registerContainerNavigation } from "./ui/containerNavigation";
 import "./style.css";
 
 const DEMO_MARKDOWN = `Bienvenue dans la démo Lexical × DSFR. Tapez / pour insérer un composant.
@@ -49,9 +50,11 @@ editor.setRootElement(editorEl);
 
 registerRichText(editor);
 registerList(editor);
+const removeContainerNav = registerContainerNavigation(editor);
 const overlay = new BlockToolsOverlay(editor);
 const slashMenu = new SlashCommandMenu(editor);
 window.addEventListener("beforeunload", () => {
+  removeContainerNav();
   overlay.dispose();
   slashMenu.dispose();
 });

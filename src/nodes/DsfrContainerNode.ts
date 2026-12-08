@@ -178,27 +178,54 @@ export function $isQuoteNode(n: LexicalNode | null | undefined): n is QuoteNode 
 
 /* ---------------------------------- */
 
+type SerializedAccordionNode = Spread<
+  { arg: string; collapsed: boolean },
+  SerializedElementNode
+>;
+
 /**
  * `??? Titre de l'accordéon\n…\n???` → `<section class="fr-accordion">`
  *
- * En WYSIWYG le contenu reste visible et éditable inline ; le repli
- * (fr-collapse) est un état du rendu front, pas de l'éditeur.
+ * En WYSIWYG le contenu reste éditable inline ; `collapsed` est un état
+ * purement éditeur (classe `dsfr-accordion--collapsed` qui masque le contenu,
+ * chevron retourné), non exporté en markdown — le repli reste du rendu front.
  */
 export class AccordionNode extends DsfrContainerNode {
+  __collapsed: boolean;
+
+  constructor(arg = "", key?: NodeKey, collapsed = false) {
+    super(arg, key);
+    this.__collapsed = collapsed;
+  }
+
   static getType(): string {
     return "dsfr-accordion";
   }
   static clone(node: AccordionNode): AccordionNode {
-    return new AccordionNode(node.__arg, node.__key);
+    return new AccordionNode(node.__arg, node.__key, node.__collapsed);
   }
-  static importJSON(s: SerializedDsfrContainerNode): AccordionNode {
-    return new AccordionNode(s.arg ?? "").updateFromJSON(s);
+  static importJSON(s: SerializedAccordionNode): AccordionNode {
+    return new AccordionNode(s.arg ?? "", undefined, s.collapsed ?? false).updateFromJSON(s);
   }
+  exportJSON(): SerializedAccordionNode {
+    return { ...super.exportJSON(), collapsed: this.isCollapsed() };
+  }
+
+  isCollapsed(): boolean {
+    return this.getLatest().__collapsed;
+  }
+  setCollapsed(collapsed: boolean): void {
+    this.getWritable().__collapsed = collapsed;
+  }
+  toggleCollapsed(): void {
+    this.setCollapsed(!this.isCollapsed());
+  }
+
   domTag(): string {
     return "section";
   }
   domClass(): string {
-    return "fr-accordion";
+    return this.__collapsed ? "fr-accordion dsfr-accordion--collapsed" : "fr-accordion";
   }
 }
 export function $createAccordionNode(arg = ""): AccordionNode {

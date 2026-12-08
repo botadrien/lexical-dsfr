@@ -1,7 +1,11 @@
 import { $getNodeByKey, $getSelection, $isRangeSelection, LexicalEditor } from "lexical";
 
 import { $isAlertNode, SEVERITIES, SEVERITY_LABEL } from "../nodes/AlertNode";
-import { $isDsfrContainerNode, $isQuoteNode } from "../nodes/DsfrContainerNode";
+import {
+  $isAccordionNode,
+  $isDsfrContainerNode,
+  $isQuoteNode,
+} from "../nodes/DsfrContainerNode";
 
 /**
  * Overlay externe positionné sur le bord gauche du conteneur DSFR actif.
@@ -81,6 +85,17 @@ export class BlockToolsOverlay {
                 const n = $getNodeByKey(key);
                 if ($isAlertNode(n)) n.cycleSeverity();
               }),
+          ),
+        );
+      }
+      if ($isAccordionNode(node)) {
+        const collapsed = node.isCollapsed();
+        this.bar.append(
+          this.makeButton(collapsed ? "⯈" : "⯆", collapsed ? "Déplier l'accordéon" : "Replier l'accordéon", () =>
+            this.editor.update(() => {
+              const n = $getNodeByKey(key);
+              if ($isAccordionNode(n)) n.toggleCollapsed();
+            }),
           ),
         );
       }
