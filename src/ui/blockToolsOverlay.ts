@@ -91,7 +91,7 @@ export class BlockToolsOverlay {
       if ($isAccordionNode(node)) {
         const collapsed = node.isCollapsed();
         this.bar.append(
-          this.makeButton(collapsed ? "⯈" : "⯆", collapsed ? "Déplier l'accordéon" : "Replier l'accordéon", () =>
+          this.makeButton(collapsed ? "▸" : "▾", collapsed ? "Déplier l'accordéon" : "Replier l'accordéon", () =>
             this.editor.update(() => {
               const n = $getNodeByKey(key);
               if ($isAccordionNode(n)) n.toggleCollapsed();

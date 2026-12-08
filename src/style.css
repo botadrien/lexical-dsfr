@@ -1,9 +1,13 @@
 /* --- Layout démo : éditeur et markdown bien séparés, côte à côte --- */
 
+/* Zone d'édition : bordure propre (PAS fr-input, dont le box-shadow inset
+   dessine une barre noire qui coupe le contenu quand il déborde du min-height). */
 #editor {
   min-height: 24rem;
   padding: 1rem;
   background: var(--background-default-grey);
+  border: 1px solid var(--border-default-grey);
+  border-radius: 0.25rem;
   outline: none;
 }
 
@@ -109,12 +113,20 @@ figure.fr-quote.dsfr-quote--has-image::after {
 /* garde le DSFR intact ; ici on adapte seulement l'apparence WYSIWYG. */
 /* ------------------------------------------------------------------ */
 
-/* Citation : le DSFR centre le contenu de .fr-quote (text-align:center prévu
-   pour blockquote/figcaption) → à gauche dans l'éditeur, picto unique en
-   :before, :after masqué, padding réduit. */
+/* Citation : le DSFR décale la quote à droite en desktop (media md :
+   .fr-quote--column { margin-left:13.5rem } pour l'image ronde absolue,
+   .fr-quote { padding-left:2rem } + ligne verticale 1px). Dans l'éditeur
+   (pas d'image absolue DSFR) on neutralise tout ça : contenu à gauche,
+   pas de ligne verticale, picto unique en :before (:after masqué). */
 #editor .fr-quote {
   padding: 0.5rem 0.75rem 1rem;
   text-align: left;
+  background: none;
+}
+
+#editor .fr-quote--column {
+  margin-left: 0;
+  min-height: 0;
 }
 
 #editor .fr-quote::after {
@@ -128,6 +140,13 @@ figure.fr-quote.dsfr-quote--has-image::after {
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 2rem;
+}
+
+/* Accordéon : le DSFR met border-top/bottom:1px solid (currentColor → noir)
+   sur .fr-accordion → barres noires dans l'éditeur. Le cadre gris est déjà
+   dessiné par .fr-accordion:before (box-shadow), donc on neutralise la bordure. */
+#editor section.fr-accordion {
+  border: 0;
 }
 
 /* Accordéon : sans <h3 class="fr-accordion__title"><button>, le 1ᵉʳ

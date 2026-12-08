@@ -137,8 +137,20 @@ describe("accordéon repliable", () => {
 describe("non-régression CSS éditeur", () => {
   const css = readFileSync(`${process.cwd()}/src/style.css`, "utf8");
 
-  it("la citation est alignée à gauche dans l'éditeur", () => {
+  it("la citation est alignée à gauche dans l'éditeur (pas de décalage media md)", () => {
     expect(css).toMatch(/#editor \.fr-quote\s*\{[^}]*text-align:\s*left/);
+    expect(css).toMatch(/#editor \.fr-quote\s*\{[^}]*background:\s*none/);
+    expect(css).toMatch(/#editor \.fr-quote--column\s*\{[^}]*margin-left:\s*0/);
+  });
+
+  it("l'accordéon n'a pas de bordure currentColor (barre noire) dans l'éditeur", () => {
+    expect(css).toMatch(/#editor section\.fr-accordion\s*\{[^}]*border:\s*0/);
+  });
+
+  it("la zone éditeur a une bordure propre (pas fr-input → pas de box-shadow inset noir)", () => {
+    const html = readFileSync(`${process.cwd()}/index.html`, "utf8");
+    expect(html).not.toMatch(/id="editor"[^>]*class="fr-input"/);
+    expect(css).toMatch(/#editor\s*\{[^}]*border:\s*1px solid/);
   });
 
   it("l'accordéon replié masque le contenu via CSS", () => {
