@@ -60,3 +60,46 @@
   color: var(--text-mention-grey);
   font-size: 0.75rem;
 }
+
+/* --- Overlay d'outils du bloc DSFR actif (sévérité alerte, image citation) --- */
+
+.dsfr-block-tools {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  padding-top: 0.25rem;
+}
+
+.dsfr-block-tools__btn {
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 0.25rem;
+  background: var(--background-default-grey);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.dsfr-block-tools__btn:hover {
+  opacity: 1;
+}
+
+/* --- Citation avec image : l'URL est un attribut du nœud, affichée via CSS --- */
+
+figure.fr-quote.dsfr-quote--has-image::after {
+  content: "";
+  display: block;
+  width: 5rem;
+  height: 5rem;
+  margin-top: 0.5rem;
+  background-image: var(--dsfr-quote-img);
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+}

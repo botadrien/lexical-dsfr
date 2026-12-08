@@ -3,7 +3,7 @@ import { createEditor, $getRoot, $createParagraphNode } from "lexical";
 import { registerRichText } from "@lexical/rich-text";
 
 import { AlertNode, $createAlertNode, $isAlertNode, SEVERITIES } from "../src/nodes/AlertNode";
-import { convertFromMarkdown, convertToMarkdown } from "../src/transformers/alertTransformer";
+import { convertFromMarkdown, convertToMarkdown } from "../src/transformers/dsfrTransformers";
 
 function makeEditor() {
   const editor = createEditor({

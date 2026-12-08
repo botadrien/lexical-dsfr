@@ -36,22 +36,43 @@ Si un jour le lock semble incomplet, le régénérer proprement avec npm 10+ :
 `node_modules/@rollup/rollup-*` et `node_modules/@esbuild/*` apparaissent pour
 plusieurs `os` dans le lock.
 
+Si le dossier est partagé entre macOS et Linux (montage commun), `node_modules`
+est écrasé à chaque `npm ci` de l'autre machine : **relancez `npm ci` après
+chaque changement de machine** (les bindings natifs ne sont pas multi-OS).
+
 ## Commandes
 
 ```sh
-npm run dev    # démo sur http://localhost:5173 (taper / pour insérer une alerte)
+npm run dev    # démo sur http://localhost:5173 (taper / pour insérer un composant)
 npm run build  # tsc --noEmit + vite build
 npm test       # vitest (happy-dom)
 ```
+
+## Composants DSFR embarqués (conteneurs markdown-it-dsfr de doc-rdv-service-public)
+
+| Nœud Lexical      | Syntaxe markdown                          | Rendu DSFR                                    |
+| ----------------- | ----------------------------------------- | --------------------------------------------- |
+| `AlertNode`       | `:::info\|success\|warning\|error Titre`  | `<div class="fr-alert fr-alert--… fr-alert--sm">` |
+| `CalloutNode`     | `:::callout Titre optionnel`              | `<div class="fr-callout">`                    |
+| `HighlightNode`   | `:::highlight`                            | `<div class="fr-highlight">`                  |
+| `QuoteNode`       | `:::quote /url/image.png optionnel`       | `<figure class="fr-quote fr-quote--column">`  |
+| `AccordionNode`   | `??? Titre de l'accordéon`                | `<section class="fr-accordion">`             |
+
+Conventions : le titre est la 1ʳᵉ ligne du contenu, entièrement en gras,
+éditable inline. `createDOM()` rend directement le composant DSFR sans enfant
+DOM manuel (sinon le reconcile Lexical casse) ; les interactions (cycle de
+sévérité de l'alerte, URL d'image de la citation) passent par un overlay
+externe (`BlockToolsOverlay`). Le menu slash `/` insère chaque composant.
 
 ## Structure
 
 ```
 src/
-├── nodes/AlertNode.ts               nœud Lexical custom dsfr-alert
-├── transformers/alertTransformer.ts  stockage markdown :::severity Titre …:::
-├── ui/alertSeverityOverlay.ts       overlay : clic picto → cycle de sévérité
-├── ui/slashCommandMenu.ts           menu slash "/" vanilla (sans React)
-└── main.ts                          éditeur de démo
-tests/                               tests vitest (smoke + slash command)
+├── nodes/AlertNode.ts                  nœud dsfr-alert (sévérité typée)
+├── nodes/DsfrContainerNode.ts          base + callout, highlight, quote, accordion
+├── transformers/dsfrTransformers.ts    factory MultilineElementTransformer × 5
+├── ui/blockToolsOverlay.ts             overlay externe (sévérité, image)
+├── ui/slashCommandMenu.ts              menu slash "/" vanilla (sans React)
+└── main.ts                             éditeur de démo
+tests/                                  tests vitest (smoke, slash, composants)
 ```

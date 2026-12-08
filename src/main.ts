@@ -2,29 +2,44 @@ import { createEditor, $getRoot, $createParagraphNode, $createTextNode } from "l
 import { registerRichText } from "@lexical/rich-text";
 
 import { AlertNode, $createAlertNode } from "./nodes/AlertNode";
-import { convertFromMarkdown, convertToMarkdown } from "./transformers/alertTransformer";
-import { AlertSeverityOverlay } from "./ui/alertSeverityOverlay";
+import {
+  AccordionNode,
+  CalloutNode,
+  HighlightNode,
+  QuoteNode,
+} from "./nodes/DsfrContainerNode";
+import { convertFromMarkdown, convertToMarkdown } from "./transformers/dsfrTransformers";
+import { BlockToolsOverlay } from "./ui/blockToolsOverlay";
 import { SlashCommandMenu } from "./ui/slashCommandMenu";
 import "./style.css";
 
-const DEMO_MARKDOWN = `Un paragraphe de texte avant l'alerte.
+const DEMO_MARKDOWN = `Bienvenue dans la démo Lexical × DSFR. Tapez / pour insérer un composant.
 
 :::warning Attention, mise à jour
 Le service sera indisponible **samedi de 2h à 4h** du matin.
-
-- vérifiez vos sauvegardes ;
-- prévenez vos utilisateurs.
 :::
 
-:::success Félicitations
-Votre demande a bien été enregistrée.
+:::callout À retenir
+Pensez à sauvegarder vos brouillons avant samedi.
 :::
 
-Un paragraphe après les alertes.`;
+:::highlight
+Nouveau : la prise de rendez-vous en ligne est ouverte à tous.
+:::
+
+:::quote /img/logo-rdv-sp.svg
+« Le service public de la prise de rendez-vous. »
+:::
+
+??? Questions fréquentes
+**Comment annuler un rendez-vous ?** Depuis votre espace usager.
+???
+
+Un paragraphe après les composants.`;
 
 const editor = createEditor({
   namespace: "lexical-dsfr-poc",
-  nodes: [AlertNode],
+  nodes: [AlertNode, CalloutNode, HighlightNode, QuoteNode, AccordionNode],
   onError: (error) => console.error(error),
 });
 
@@ -32,7 +47,7 @@ const editorEl = document.getElementById("editor")!;
 editor.setRootElement(editorEl);
 
 registerRichText(editor);
-const overlay = new AlertSeverityOverlay(editor);
+const overlay = new BlockToolsOverlay(editor);
 const slashMenu = new SlashCommandMenu(editor);
 window.addEventListener("beforeunload", () => {
   overlay.dispose();

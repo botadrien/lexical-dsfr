@@ -12,6 +12,13 @@ import {
 } from "lexical";
 
 import { $createAlertNode } from "../nodes/AlertNode";
+import {
+  $createAccordionNode,
+  $createCalloutNode,
+  $createHighlightNode,
+  $createQuoteNode,
+  DsfrContainerNode,
+} from "../nodes/DsfrContainerNode";
 
 export type SlashMenuOption = {
   id: string;
@@ -22,17 +29,23 @@ export type SlashMenuOption = {
 };
 
 /**
- * Insère une alerte DSFR à la place de la commande slash.
+ * Insère un conteneur DSFR à la place de la commande slash.
  * Si le bloc courant est vide après suppression du "/…", il est remplacé
- * par l'alerte ; sinon l'alerte est insérée après le bloc courant.
+ * par le conteneur ; sinon le conteneur est inséré après le bloc courant.
+ * `title` (optionnel) devient la 1ʳᵉ ligne du contenu, en gras.
  */
-export function $insertDsfrAlert(): void {
-  const alert = $createAlertNode("info");
-  const titleParagraph = $createParagraphNode();
-  const title = $createTextNode("Titre de l'alerte");
-  title.setFormat("bold");
-  titleParagraph.append(title);
-  alert.append(titleParagraph, $createParagraphNode());
+export function $insertDsfrContainer(
+  node: DsfrContainerNode | ReturnType<typeof $createAlertNode>,
+  opts: { title?: string } = {},
+): void {
+  if (opts.title) {
+    const titleParagraph = $createParagraphNode();
+    const title = $createTextNode(opts.title);
+    title.setFormat("bold");
+    titleParagraph.append(title);
+    node.append(titleParagraph);
+  }
+  node.append($createParagraphNode());
 
   const selection = $getSelection();
   const anchorNode =
@@ -40,13 +53,13 @@ export function $insertDsfrAlert(): void {
   const topLevel = anchorNode ? anchorNode.getTopLevelElement() : null;
 
   if (topLevel && $isParagraphNode(topLevel) && topLevel.getTextContent().trim() === "") {
-    topLevel.replace(alert);
+    topLevel.replace(node);
   } else if (topLevel) {
-    topLevel.insertAfter(alert);
+    topLevel.insertAfter(node);
   } else {
-    $getRoot().append(alert);
+    $getRoot().append(node);
   }
-  alert.selectStart();
+  node.selectStart();
 }
 
 export const SLASH_OPTIONS: SlashMenuOption[] = [
@@ -55,7 +68,37 @@ export const SLASH_OPTIONS: SlashMenuOption[] = [
     title: "Alerte",
     description: "Composant DSFR fr-alert (info, succès, attention, erreur)",
     keywords: ["alerte", "alert", "info", "success", "warning", "error"],
-    onSelect: $insertDsfrAlert,
+    onSelect: () => $insertDsfrContainer($createAlertNode("info"), { title: "Titre de l'alerte" }),
+  },
+  {
+    id: "dsfr-callout",
+    title: "Encadré",
+    description: "Composant DSFR fr-callout",
+    keywords: ["callout", "encadré", "encadre"],
+    onSelect: () =>
+      $insertDsfrContainer($createCalloutNode(), { title: "Titre de l'encadré" }),
+  },
+  {
+    id: "dsfr-highlight",
+    title: "Mise en relief",
+    description: "Composant DSFR fr-highlight",
+    keywords: ["highlight", "relief", "mise en relief"],
+    onSelect: () => $insertDsfrContainer($createHighlightNode()),
+  },
+  {
+    id: "dsfr-quote",
+    title: "Citation",
+    description: "Composant DSFR fr-quote (image optionnelle)",
+    keywords: ["quote", "citation"],
+    onSelect: () => $insertDsfrContainer($createQuoteNode()),
+  },
+  {
+    id: "dsfr-accordion",
+    title: "Accordéon",
+    description: "Composant DSFR fr-accordion",
+    keywords: ["accordion", "accordéon", "accordeon"],
+    onSelect: () =>
+      $insertDsfrContainer($createAccordionNode(), { title: "Titre de l'accordéon" }),
   },
 ];
 
