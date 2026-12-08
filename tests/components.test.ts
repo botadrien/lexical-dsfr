@@ -1,33 +1,17 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { createEditor, $getRoot } from "lexical";
-import { registerRichText } from "@lexical/rich-text";
+import { $getRoot } from "lexical";
 
 import { AlertNode } from "../src/nodes/AlertNode";
 import {
-  AccordionNode,
   $isAccordionNode,
   $isCalloutNode,
   $isDsfrContainerNode,
   $isHighlightNode,
   $isQuoteNode,
-  CalloutNode,
-  HighlightNode,
   QuoteNode,
 } from "../src/nodes/DsfrContainerNode";
 import { convertFromMarkdown, convertToMarkdown } from "../src/transformers/dsfrTransformers";
-
-function makeEditor() {
-  const editor = createEditor({
-    namespace: "test-components",
-    nodes: [AlertNode, CalloutNode, HighlightNode, QuoteNode, AccordionNode],
-    onError: (e) => {
-      throw e;
-    },
-  });
-  registerRichText(editor);
-  editor.setRootElement(document.createElement("div"));
-  return editor;
-}
+import { makeEditor } from "./helpers";
 
 describe("conteneurs DSFR — import markdown", () => {
   let editor: ReturnType<typeof makeEditor>;

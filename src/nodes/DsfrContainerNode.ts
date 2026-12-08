@@ -7,7 +7,7 @@ import {
   Spread,
 } from "lexical";
 
-type SerializedDsfrContainerNode = Spread<{ arg: string }, SerializedElementNode>;
+export type SerializedDsfrContainerNode = Spread<{ arg: string }, SerializedElementNode>;
 
 /**
  * Base des nœuds Lexical représentant un conteneur DSFR éditorial
@@ -59,6 +59,10 @@ export abstract class DsfrContainerNode extends ElementNode {
     return false;
   }
 
+  // NB : Lexical 0.54 remplace `static importJSON` sur les sous-classes qui
+  // n'en définissent pas elles-mêmes (schéma de sérialisation compilé, qui
+  // ne connaît pas notre clé `arg`). Chaque sous-classe définit donc
+  // explicitement son importJSON.
   static importJSON(serializedNode: SerializedDsfrContainerNode): DsfrContainerNode {
     const cls = this as unknown as new (arg: string, key?: NodeKey) => DsfrContainerNode;
     return new cls(serializedNode.arg ?? "").updateFromJSON(serializedNode);
@@ -85,6 +89,9 @@ export class CalloutNode extends DsfrContainerNode {
   static clone(node: CalloutNode): CalloutNode {
     return new CalloutNode(node.__arg, node.__key);
   }
+  static importJSON(s: SerializedDsfrContainerNode): CalloutNode {
+    return new CalloutNode(s.arg ?? "").updateFromJSON(s);
+  }
   domTag(): string {
     return "div";
   }
@@ -108,6 +115,9 @@ export class HighlightNode extends DsfrContainerNode {
   }
   static clone(node: HighlightNode): HighlightNode {
     return new HighlightNode(node.__arg, node.__key);
+  }
+  static importJSON(s: SerializedDsfrContainerNode): HighlightNode {
+    return new HighlightNode(s.arg ?? "").updateFromJSON(s);
   }
   domTag(): string {
     return "div";
@@ -139,6 +149,9 @@ export class QuoteNode extends DsfrContainerNode {
   }
   static clone(node: QuoteNode): QuoteNode {
     return new QuoteNode(node.__arg, node.__key);
+  }
+  static importJSON(s: SerializedDsfrContainerNode): QuoteNode {
+    return new QuoteNode(s.arg ?? "").updateFromJSON(s);
   }
   domTag(): string {
     return "figure";
@@ -177,6 +190,9 @@ export class AccordionNode extends DsfrContainerNode {
   }
   static clone(node: AccordionNode): AccordionNode {
     return new AccordionNode(node.__arg, node.__key);
+  }
+  static importJSON(s: SerializedDsfrContainerNode): AccordionNode {
+    return new AccordionNode(s.arg ?? "").updateFromJSON(s);
   }
   domTag(): string {
     return "section";

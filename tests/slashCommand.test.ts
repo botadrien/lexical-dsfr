@@ -1,26 +1,13 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { createEditor, $getRoot, $createParagraphNode, $createTextNode } from "lexical";
-import { registerRichText } from "@lexical/rich-text";
+import { $getRoot, $createParagraphNode, $createTextNode } from "lexical";
 
-import { AlertNode, $isAlertNode } from "../src/nodes/AlertNode";
+import { $isAlertNode } from "../src/nodes/AlertNode";
 import {
   $applySlashOption,
   matchSlashQuery,
   SLASH_OPTIONS,
 } from "../src/ui/slashCommandMenu";
-
-function makeEditor() {
-  const editor = createEditor({
-    namespace: "test-slash",
-    nodes: [AlertNode],
-    onError: (e) => {
-      throw e;
-    },
-  });
-  registerRichText(editor);
-  editor.setRootElement(document.createElement("div"));
-  return editor;
-}
+import { makeEditor } from "./helpers";
 
 describe("matchSlashQuery", () => {
   it("détecte la query après un /", () => {

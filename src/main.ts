@@ -1,5 +1,6 @@
 import { createEditor, $getRoot, $createParagraphNode, $createTextNode } from "lexical";
 import { registerRichText } from "@lexical/rich-text";
+import { ListItemNode, ListNode, registerList } from "@lexical/list";
 
 import { AlertNode, $createAlertNode } from "./nodes/AlertNode";
 import {
@@ -39,7 +40,7 @@ Un paragraphe après les composants.`;
 
 const editor = createEditor({
   namespace: "lexical-dsfr-poc",
-  nodes: [AlertNode, CalloutNode, HighlightNode, QuoteNode, AccordionNode],
+  nodes: [AlertNode, CalloutNode, HighlightNode, QuoteNode, AccordionNode, ListNode, ListItemNode],
   onError: (error) => console.error(error),
 });
 
@@ -47,6 +48,7 @@ const editorEl = document.getElementById("editor")!;
 editor.setRootElement(editorEl);
 
 registerRichText(editor);
+registerList(editor);
 const overlay = new BlockToolsOverlay(editor);
 const slashMenu = new SlashCommandMenu(editor);
 window.addEventListener("beforeunload", () => {

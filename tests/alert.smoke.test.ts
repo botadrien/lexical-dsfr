@@ -1,23 +1,9 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { createEditor, $getRoot, $createParagraphNode } from "lexical";
-import { registerRichText } from "@lexical/rich-text";
+import { $getRoot, $createParagraphNode } from "lexical";
 
-import { AlertNode, $createAlertNode, $isAlertNode, SEVERITIES } from "../src/nodes/AlertNode";
+import { $createAlertNode, $isAlertNode, SEVERITIES } from "../src/nodes/AlertNode";
 import { convertFromMarkdown, convertToMarkdown } from "../src/transformers/dsfrTransformers";
-
-function makeEditor() {
-  const editor = createEditor({
-    namespace: "test",
-    nodes: [AlertNode],
-    onError: (e) => {
-      throw e;
-    },
-  });
-  registerRichText(editor);
-  // Un root element est nécessaire pour que getElementByKey retourne du DOM
-  editor.setRootElement(document.createElement("div"));
-  return editor;
-}
+import { makeEditor } from "./helpers";
 
 describe("AlertNode", () => {
   let editor: ReturnType<typeof makeEditor>;

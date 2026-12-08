@@ -103,3 +103,63 @@ figure.fr-quote.dsfr-quote--has-image::after {
   background-position: center;
   border-radius: 50%;
 }
+
+/* ------------------------------------------------------------------ */
+/* Overrides SCOPÉS À L'ÉDITEUR (#editor) : le rendu front (Eleventy)  */
+/* garde le DSFR intact ; ici on adapte seulement l'apparence WYSIWYG. */
+/* ------------------------------------------------------------------ */
+
+/* Citation : le DSFR pose le picto quote en :before ET :after → on n'en
+   garde qu'un dans l'éditeur, et on réduit le padding. */
+#editor .fr-quote {
+  padding: 0.5rem 0.75rem 1rem;
+}
+
+#editor .fr-quote::after {
+  display: none;
+}
+
+/* Le contenu Lexical est directement dans le <figure> (pas de <blockquote>) :
+   on rapproche du style blockquote du DSFR (texte plus gros, gras). */
+#editor .fr-quote > p {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 2rem;
+}
+
+/* Accordéon : sans <h3 class="fr-accordion__title"><button>, le 1ᵉʳ
+   paragraphe (titre, en gras) est stylé comme le bouton DSFR avec chevron. */
+#editor section.fr-accordion > p:first-child {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  margin: 0;
+  padding: 0 1rem;
+  color: var(--text-action-high-blue-france);
+  font-weight: 500;
+  background-color: var(--background-contrast-grey);
+}
+
+#editor section.fr-accordion > p:first-child::after {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  margin-left: auto;
+  background-color: currentColor;
+  -webkit-mask: url("https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.0/dist/icons/system/arrow-down-s-line.svg")
+    no-repeat center / 100% 100%;
+  mask: url("https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.0/dist/icons/system/arrow-down-s-line.svg")
+    no-repeat center / 100% 100%;
+}
+
+#editor section.fr-accordion > p:not(:first-child) {
+  margin: 0;
+  padding: 1rem 1rem 1.5rem;
+}
+
+/* Encadré : le titre (1ᵉʳ paragraphe) reprend la taille du fr-callout__title. */
+#editor .fr-callout > p:first-child {
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+}
