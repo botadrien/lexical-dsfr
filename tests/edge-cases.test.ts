@@ -203,12 +203,12 @@ describe("non-régression visuelle (overrides CSS éditeur)", () => {
   const editorCss = readFileSync(`${process.cwd()}/src/style.css`, "utf8");
 
   it("la citation n'affiche qu'un seul picto quote dans l'éditeur", () => {
-    expect(editorCss).toContain("#editor .fr-quote::after");
-    expect(editorCss).toMatch(/#editor \.fr-quote::after\s*\{[^}]*display:\s*none/);
+    expect(editorCss).toContain(":is(#editor, .lexical-root) .fr-quote::after");
+    expect(editorCss).toMatch(/:is\(#editor, \.lexical-root\) \.fr-quote::after\s*\{[^}]*display:\s*none/);
   });
 
   it("l'accordéon a un rendu de bouton avec chevron dans l'éditeur", () => {
-    expect(editorCss).toContain("#editor section.fr-accordion > p:first-child");
+    expect(editorCss).toContain(":is(#editor, .lexical-root) section.fr-accordion > p:first-child");
     expect(editorCss).toContain("arrow-down-s-line.svg");
   });
 });

@@ -118,24 +118,24 @@ figure.fr-quote.dsfr-quote--has-image::after {
    .fr-quote { padding-left:2rem } + ligne verticale 1px). Dans l'éditeur
    (pas d'image absolue DSFR) on neutralise tout ça : contenu à gauche,
    pas de ligne verticale, picto unique en :before (:after masqué). */
-#editor .fr-quote {
+:is(#editor, .lexical-root) .fr-quote {
   padding: 0.5rem 0.75rem 1rem;
   text-align: left;
   background: none;
 }
 
-#editor .fr-quote--column {
+:is(#editor, .lexical-root) .fr-quote--column {
   margin-left: 0;
   min-height: 0;
 }
 
-#editor .fr-quote::after {
+:is(#editor, .lexical-root) .fr-quote::after {
   display: none;
 }
 
 /* Le contenu Lexical est directement dans le <figure> (pas de <blockquote>) :
    on rapproche du style blockquote du DSFR (texte plus gros, gras). */
-#editor .fr-quote > p {
+:is(#editor, .lexical-root) .fr-quote > p {
   margin: 0 0 1rem;
   font-size: 1.25rem;
   font-weight: 700;
@@ -145,13 +145,13 @@ figure.fr-quote.dsfr-quote--has-image::after {
 /* Accordéon : le DSFR met border-top/bottom:1px solid (currentColor → noir)
    sur .fr-accordion → barres noires dans l'éditeur. Le cadre gris est déjà
    dessiné par .fr-accordion:before (box-shadow), donc on neutralise la bordure. */
-#editor section.fr-accordion {
+:is(#editor, .lexical-root) section.fr-accordion {
   border: 0;
 }
 
 /* Accordéon : sans <h3 class="fr-accordion__title"><button>, le 1ᵉʳ
    paragraphe (titre, en gras) est stylé comme le bouton DSFR avec chevron. */
-#editor section.fr-accordion > p:first-child {
+:is(#editor, .lexical-root) section.fr-accordion > p:first-child {
   display: flex;
   align-items: center;
   min-height: 3rem;
@@ -162,7 +162,7 @@ figure.fr-quote.dsfr-quote--has-image::after {
   background-color: var(--background-contrast-grey);
 }
 
-#editor section.fr-accordion > p:first-child::after {
+:is(#editor, .lexical-root) section.fr-accordion > p:first-child::after {
   content: "";
   width: 1rem;
   height: 1rem;
@@ -174,23 +174,23 @@ figure.fr-quote.dsfr-quote--has-image::after {
     no-repeat center / 100% 100%;
 }
 
-#editor section.fr-accordion > p:not(:first-child) {
+:is(#editor, .lexical-root) section.fr-accordion > p:not(:first-child) {
   margin: 0;
   padding: 1rem 1rem 1.5rem;
 }
 
 /* Accordéon replié (état éditeur uniquement, non stocké en markdown) :
    seul le titre-bouton reste visible, chevron retourné. */
-#editor section.fr-accordion.dsfr-accordion--collapsed > p:not(:first-child) {
+:is(#editor, .lexical-root) section.fr-accordion.dsfr-accordion--collapsed > p:not(:first-child) {
   display: none;
 }
 
-#editor section.fr-accordion.dsfr-accordion--collapsed > p:first-child::after {
+:is(#editor, .lexical-root) section.fr-accordion.dsfr-accordion--collapsed > p:first-child::after {
   transform: rotate(-180deg);
 }
 
 /* Encadré : le titre (1ᵉʳ paragraphe) reprend la taille du fr-callout__title. */
-#editor .fr-callout > p:first-child {
+:is(#editor, .lexical-root) .fr-callout > p:first-child {
   font-size: 1.375rem;
   line-height: 1.75rem;
 }

@@ -4,6 +4,14 @@
   "version": "0.1.0",
   "type": "module",
   "description": "POC : composants DSFR (alerte, etc.) comme nœuds Lexical custom WYSIWYG",
+  "exports": {
+    ".": "./src/index.ts",
+    "./style.css": "./src/style.css"
+  },
+  "types": "./src/index.ts",
+  "sideEffects": [
+    "*.css"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
