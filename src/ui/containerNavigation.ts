@@ -1,6 +1,5 @@
 import {
   $createParagraphNode,
-  $getRoot,
   $getSelection,
   $isElementNode,
   $isRangeSelection,
@@ -80,8 +79,6 @@ export function registerContainerNavigation(editor: LexicalEditor): () => void {
     COMMAND_PRIORITY_HIGH,
   );
 
-  // Évite un import root circulaire : $getRoot est déjà importé.
-  void $getRoot;
   return () => {
     removeEnter();
     removeArrowDown();

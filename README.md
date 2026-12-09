@@ -1,44 +1,21 @@
-# Lexical × DSFR — POC
+# Lexical × DSFR
 
-Composants DSFR (alerte, etc.) embarqués comme **vrais nœuds Lexical custom**
-(WYSIWYG) dans un éditeur Lexical vanilla + Vite + TypeScript.
+Composants DSFR (alerte, encadré, mise en relief, citation, accordéon) embarqués
+comme **vrais nœuds Lexical custom** (WYSIWYG), prêts à être enregistrés dans
+[Sveltia CMS](https://sveltiacms.app) via `registerLexicalDsfr(CMS)`.
 
 Voir `lexical-dsfr-spec.md` pour le spec de conception complet.
 
-## Prérequis
+## Prérequis et installation
 
-- Node.js 22+
-- npm 10+ (le lockfile est au format `lockfileVersion: 3`)
-
-## Installation — importante, même marche sur macOS et Linux
-
-Le projet dépend de bindings natifs (rollup, esbuild) qui existent en une
-variante par plateforme. Le `package-lock.json` commité contient **toutes** les
-variantes (darwin-arm64, darwin-x64, linux-arm64, linux-x64, win32…) avec leurs
-champs `os`/`cpu` : à l'installation, npm n'installe que celle de la plateforme
-courante et ignore proprement les autres.
-
-👉 **Utiliser impérativement `npm ci`** (et non `npm install`) des deux côtés :
+- Node.js 22+, npm 10+
 
 ```sh
-npm ci
+npm ci --ignore-scripts   # le lockfile contient tous les bindings natifs (rollup, esbuild)
 ```
 
-`npm ci` respecte le lock à la lettre et garantit que le bon binding natif
-est installé. Un `npm install` sur une machine dont le lock a été généré
-ailleurs peut, à cause du bug npm
-[npm/cli#4828](https://github.com/npm/cli/issues/4828), omettre les optional
-deps d'autres plateformes et laisser un binding manquant (erreur
-`Cannot find module '@rollup/rollup-…'`).
-
-Si un jour le lock semble incomplet, le régénérer proprement avec npm 10+ :
-`rm -rf node_modules package-lock.json && npm install`, puis re-vérifier que
-`node_modules/@rollup/rollup-*` et `node_modules/@esbuild/*` apparaissent pour
-plusieurs `os` dans le lock.
-
-Si le dossier est partagé entre macOS et Linux (montage commun), `node_modules`
-est écrasé à chaque `npm ci` de l'autre machine : **relancez `npm ci` après
-chaque changement de machine** (les bindings natifs ne sont pas multi-OS).
+Si un binding natif manque après un changement de machine/OS (dossier partagé
+macOS/Linux), relancez simplement `npm ci`.
 
 ## Commandes
 
@@ -73,16 +50,22 @@ src/
 ├── nodes/AlertNode.ts                  nœud dsfr-alert (sévérité typée)
 ├── nodes/DsfrContainerNode.ts          base + callout, highlight, quote, accordion
 ├── transformers/dsfrTransformers.ts    factory MultilineElementTransformer × 5
-├── ui/blockToolsOverlay.ts             overlay externe (sévérité, image)
+├── ui/blockToolsOverlay.ts             overlay externe (sévérité, image, repli accordéon)
 ├── ui/slashCommandMenu.ts              menu slash "/" vanilla (sans React)
-└── main.ts                             éditeur de démo
-tests/                                  tests vitest (smoke, slash, composants, sveltia)
+├── ui/containerNavigation.ts           sortie clavier des conteneurs (Entrée, ↓)
+├── utils/container.ts                  $createFilledContainer (titre en gras + paragraphe)
+├── utils/bold.ts                       $isAllBoldParagraph (reconnaissance du titre)
+└── main.ts                             éditeur de démo (npm run dev)
+tests/                                  tests vitest (smoke, slash, composants, sveltia, navigation)
 ```
 
 ## Intégration dans Sveltia CMS (fork)
 
 Un **fork minimal de sveltia-cms** (branche `feat/register-lexical-node`)
-expose une nouvelle API publique :
+expose une nouvelle API publique. L'adapter prête à l'emploi vit dans le
+sous-chemin **`lexical-dsfr/sveltia`** (`registerLexicalDsfr(CMS)`), qui
+enregistre les 5 composants d'un coup ; l'entrée racine `lexical-dsfr` ne
+dépend pas de Sveltia. L'API elle-même :
 
 ```js
 CMS.registerLexicalNode({
@@ -115,7 +98,7 @@ chemin « nœud natif » dans ce pipeline existant, plus le hook
 ```js
 // admin/index.js (bundle du projet, avec le fork de @sveltia/cms)
 import CMS from "@sveltia/cms";
-import { registerLexicalDsfr } from "lexical-dsfr";
+import { registerLexicalDsfr } from "lexical-dsfr/sveltia"; // sous-chemin optionnel
 import "lexical-dsfr/style.css"; // overlay d'outils + overrides WYSIWYG
 
 registerLexicalDsfr(CMS); // avant CMS.init()

@@ -16,11 +16,10 @@ import {
 import MarkdownIt from "markdown-it";
 
 import { $isAllBoldParagraph } from "../utils/bold";
-import { AlertNode, $createAlertNode, Severity } from "../nodes/AlertNode";
+import { AlertNode, Severity } from "../nodes/AlertNode";
 import {
   AccordionNode,
   CalloutNode,
-  DsfrContainerNode,
   HighlightNode,
   QuoteNode,
 } from "../nodes/DsfrContainerNode";
@@ -37,16 +36,16 @@ type ContainerTransformerOptions<N extends ElementNode> = {
   /** Attribut du nœud exposé sur la ligne d'ouverture (sévérité, image…). */
   getArg: (node: N) => string;
   regExpStart: RegExp;
-  /**
-   * Fin du bloc. Forme objet `{ regExp, optional: true }` requise pour que le transformer se
-   * déclenche aussi au clavier (Entrée) : `runMultilineElementTransformers` de @lexical/markdown
-   * ignore les transformers dont le `regExpEnd` est une RegExp simple ou `optional: false`.
-   */
-  regExpEnd: RegExp | { regExp: RegExp; optional: true };
   /** Début de la ligne d'ouverture reconstruite à l'export (":::", "???"…). */
   startPrefix: string;
   /** Séparateur entre le préfixe et l'arg ("" pour :::warning, " " sinon). */
   argSeparator: string;
+  /**
+   * Marqueur de fin du bloc (":::" ou "???"). Le `regExpEnd` du transformer en est dérivé sous
+   * la forme `{ regExp, optional: true }`, requise pour que le transformer se déclenche aussi au
+   * clavier (Entrée) : `runMultilineElementTransformers` de @lexical/markdown ignore les
+   * transformers dont le `regExpEnd` est une RegExp simple ou `optional: false`.
+   */
   endMarker: string;
   /** Groupe de regExpStart contenant l'arg attribut (0 = aucun). */
   argGroup: Group;
@@ -76,7 +75,10 @@ export function createDsfrContainerTransformer<N extends ElementNode>(
   return {
     dependencies: [opts.nodeClass],
     regExpStart: opts.regExpStart,
-    regExpEnd: opts.regExpEnd,
+    regExpEnd: {
+      optional: true,
+      regExp: new RegExp(`^${opts.endMarker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`),
+    },
     type: "multiline-element",
 
     replace: (rootNode, children, startMatch, _endMatch, linesInBetween) => {
@@ -152,7 +154,6 @@ export const ALERT_TRANSFORMER = createDsfrContainerTransformer({
   createNode: (arg) => new AlertNode((arg || "info") as Severity),
   getArg: (n) => n.getSeverity(),
   regExpStart: /^:::(info|success|warning|error)(?: ([^\n]*\S))?$/,
-  regExpEnd: { optional: true, regExp: /^:::$/ },
   startPrefix: ":::",
   argSeparator: "", // :::warning (collé, syntaxe markdown-it-dsfr)
   endMarker: ":::",
@@ -166,7 +167,6 @@ export const CALLOUT_TRANSFORMER = createDsfrContainerTransformer({
   createNode: (arg) => new CalloutNode(arg),
   getArg: () => "",
   regExpStart: /^:::callout(?: ([^\n]*\S))?$/,
-  regExpEnd: { optional: true, regExp: /^:::$/ },
   startPrefix: ":::callout",
   argSeparator: " ",
   endMarker: ":::",
@@ -180,7 +180,6 @@ export const HIGHLIGHT_TRANSFORMER = createDsfrContainerTransformer({
   createNode: (arg) => new HighlightNode(arg),
   getArg: () => "",
   regExpStart: /^:::highlight$/,
-  regExpEnd: { optional: true, regExp: /^:::$/ },
   startPrefix: ":::highlight",
   argSeparator: " ",
   endMarker: ":::",
@@ -194,7 +193,6 @@ export const QUOTE_TRANSFORMER = createDsfrContainerTransformer({
   createNode: (arg) => new QuoteNode(arg),
   getArg: (n) => n.getArg(), // URL de l'image
   regExpStart: /^:::quote(?: ([^\n]*\S))?$/,
-  regExpEnd: { optional: true, regExp: /^:::$/ },
   startPrefix: ":::quote",
   argSeparator: " ",
   endMarker: ":::",
@@ -208,7 +206,6 @@ export const ACCORDION_TRANSFORMER = createDsfrContainerTransformer({
   createNode: (arg) => new AccordionNode(arg),
   getArg: () => "",
   regExpStart: /^\?\?\?(?: ([^\n]*\S))?$/,
-  regExpEnd: { optional: true, regExp: /^\?\?\?$/ },
   startPrefix: "???",
   argSeparator: " ",
   endMarker: "???",
@@ -233,7 +230,3 @@ export function convertFromMarkdown(markdown: string): void {
 export function convertToMarkdown(): string {
   return $convertToMarkdownString(ALL_TRANSFORMERS);
 }
-
-// Ré-export pour compatibilité avec le nœud alerte
-export { $createAlertNode, DsfrContainerNode };
-export type { Severity };

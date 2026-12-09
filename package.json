@@ -3,9 +3,10 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "POC : composants DSFR (alerte, etc.) comme nœuds Lexical custom WYSIWYG",
+  "description": "Composants DSFR (alerte, encadré, mise en relief, citation, accordéon) comme nœuds Lexical custom WYSIWYG, enregistrables dans Sveltia CMS",
   "exports": {
     ".": "./src/index.ts",
+    "./sveltia": "./src/sveltia.ts",
     "./style.css": "./src/style.css"
   },
   "types": "./src/index.ts",

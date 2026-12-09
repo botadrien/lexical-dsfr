@@ -3,7 +3,8 @@
  * accordéon) comme vrais nœuds Lexical custom (WYSIWYG), avec round-trip
  * markdown `:::…:::` / `???…???` compatible markdown-it-dsfr.
  *
- * Point d'entrée pour un CMS Sveltia (fork) : {@link registerLexicalDsfr}.
+ * Entrée 100 % Lexical. Pour un CMS Sveltia (fork `CMS.registerLexicalNode`),
+ * voir le sous-chemin optionnel `lexical-dsfr/sveltia` (`registerLexicalDsfr`).
  */
 
 export { AlertNode, $createAlertNode, $isAlertNode, SEVERITIES, SEVERITY_LABEL } from "./nodes/AlertNode";
@@ -37,5 +38,4 @@ export {
 } from "./transformers/dsfrTransformers";
 export { BlockToolsOverlay } from "./ui/blockToolsOverlay";
 export { registerContainerNavigation } from "./ui/containerNavigation";
-export { registerLexicalDsfr } from "./sveltia";
-export type { LexicalNodeRegistration, SveltiaCMSLike } from "./sveltia";
+export { $createFilledContainer } from "./utils/container";

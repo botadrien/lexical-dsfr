@@ -1,6 +1,5 @@
 import {
   $createParagraphNode,
-  $createTextNode,
   $getRoot,
   $getSelection,
   $isParagraphNode,
@@ -11,7 +10,7 @@ import {
   LexicalEditor,
 } from "lexical";
 
-import { $createAlertNode } from "../nodes/AlertNode";
+import { $createAlertNode, type AlertNode } from "../nodes/AlertNode";
 import {
   $createAccordionNode,
   $createCalloutNode,
@@ -19,6 +18,7 @@ import {
   $createQuoteNode,
   DsfrContainerNode,
 } from "../nodes/DsfrContainerNode";
+import { $createFilledContainer } from "../utils/container";
 
 export type SlashMenuOption = {
   id: string;
@@ -35,17 +35,15 @@ export type SlashMenuOption = {
  * `title` (optionnel) devient la 1ʳᵉ ligne du contenu, en gras.
  */
 export function $insertDsfrContainer(
-  node: DsfrContainerNode | ReturnType<typeof $createAlertNode>,
+  node: DsfrContainerNode | AlertNode,
   opts: { title?: string } = {},
 ): void {
   if (opts.title) {
-    const titleParagraph = $createParagraphNode();
-    const title = $createTextNode(opts.title);
-    title.setFormat("bold");
-    titleParagraph.append(title);
-    node.append(titleParagraph);
+    // Titre en gras (1ʳᵉ ligne) + paragraphe vide
+    $createFilledContainer(node, opts.title);
+  } else {
+    node.append($createParagraphNode());
   }
-  node.append($createParagraphNode());
 
   const selection = $getSelection();
   const anchorNode =

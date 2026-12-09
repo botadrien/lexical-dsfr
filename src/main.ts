@@ -1,8 +1,9 @@
-import { createEditor, $getRoot, $createParagraphNode, $createTextNode } from "lexical";
+import { createEditor, $getRoot, $createParagraphNode } from "lexical";
 import { registerRichText } from "@lexical/rich-text";
 import { ListItemNode, ListNode, registerList } from "@lexical/list";
 
 import { AlertNode, $createAlertNode } from "./nodes/AlertNode";
+import { $createFilledContainer } from "./utils/container";
 import {
   AccordionNode,
   CalloutNode,
@@ -72,13 +73,7 @@ editor.registerUpdateListener(() => refreshMarkdownOutput());
 
 document.getElementById("insert-alert")!.addEventListener("click", () => {
   editor.update(() => {
-    const alert = $createAlertNode("info");
-    const p = $createParagraphNode();
-    const title = $createTextNode("Titre de l'alerte");
-    title.setFormat("bold");
-    p.append(title);
-    alert.append(p, $createParagraphNode());
-    $getRoot().append(alert);
+    $getRoot().append($createFilledContainer($createAlertNode("info"), "Titre de l'alerte"));
   });
 });
 
