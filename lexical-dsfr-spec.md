@@ -24,7 +24,7 @@ ou une PR upstream sera nécessaire pour brancher ces nœuds dans le vrai CMS.
    (voir §4).
 3. **Titre = première ligne entièrement en gras** du contenu du bloc.
    À l'export markdown, il est ré-extrait en `:::severity Titre` (syntaxe de
-   stockage identique à `markdown-it-dsfr`, donc compatible avec le rendu
+   stockage identique à [`markdown-it-dsfr`](https://github.com/botadrien/markdown-it-dsfr) (source de vérité de la syntaxe `syntax.js`), donc compatible avec le rendu
    Eleventy existant).
 4. **Clic sur le picto à gauche = cycle de sévérité**
    info → success → warning → error (pas de popover/gear).

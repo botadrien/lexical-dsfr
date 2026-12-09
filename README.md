@@ -25,7 +25,7 @@ npm run build  # tsc --noEmit + vite build
 npm test       # vitest (happy-dom)
 ```
 
-## Composants DSFR embarqués (conteneurs markdown-it-dsfr de doc-rdv-service-public)
+## Composants DSFR embarqués (syntaxe [`markdown-it-dsfr`](https://github.com/botadrien/markdown-it-dsfr))
 
 | Nœud Lexical      | Syntaxe markdown                          | Rendu DSFR                                    |
 | ----------------- | ----------------------------------------- | --------------------------------------------- |
