@@ -37,7 +37,12 @@ type ContainerTransformerOptions<N extends ElementNode> = {
   /** Attribut du nœud exposé sur la ligne d'ouverture (sévérité, image…). */
   getArg: (node: N) => string;
   regExpStart: RegExp;
-  regExpEnd: RegExp;
+  /**
+   * Fin du bloc. Forme objet `{ regExp, optional: true }` requise pour que le transformer se
+   * déclenche aussi au clavier (Entrée) : `runMultilineElementTransformers` de @lexical/markdown
+   * ignore les transformers dont le `regExpEnd` est une RegExp simple ou `optional: false`.
+   */
+  regExpEnd: RegExp | { regExp: RegExp; optional: true };
   /** Début de la ligne d'ouverture reconstruite à l'export (":::", "???"…). */
   startPrefix: string;
   /** Séparateur entre le préfixe et l'arg ("" pour :::warning, " " sinon). */
@@ -99,7 +104,15 @@ export function createDsfrContainerTransformer<N extends ElementNode>(
       if (node.getChildrenSize() === 0) {
         node.append($createParagraphNode());
       }
-      rootNode.append(node);
+      if (children) {
+        // Raccourci clavier (Entrée sur la ligne d'ouverture) : `rootNode` est le paragraphe de
+        // cette ligne, on le remplace par le conteneur (comme `createBlockNode` de Lexical)
+        rootNode.replace(node);
+        node.select(0, 0);
+      } else {
+        // Import markdown : `rootNode` est le conteneur racine, on y ajoute le nœud
+        rootNode.append(node);
+      }
     },
 
     export: (node, exportChildren, _selection, traverseBlocks) => {
@@ -138,8 +151,8 @@ export const ALERT_TRANSFORMER = createDsfrContainerTransformer({
   nodeClass: AlertNode,
   createNode: (arg) => new AlertNode((arg || "info") as Severity),
   getArg: (n) => n.getSeverity(),
-  regExpStart: /^:::(info|success|warning|error)(?: ([^\n]*))?$/,
-  regExpEnd: /^:::$/,
+  regExpStart: /^:::(info|success|warning|error)(?: ([^\n]*\S))?$/,
+  regExpEnd: { optional: true, regExp: /^:::$/ },
   startPrefix: ":::",
   argSeparator: "", // :::warning (collé, syntaxe markdown-it-dsfr)
   endMarker: ":::",
@@ -152,8 +165,8 @@ export const CALLOUT_TRANSFORMER = createDsfrContainerTransformer({
   nodeClass: CalloutNode,
   createNode: (arg) => new CalloutNode(arg),
   getArg: () => "",
-  regExpStart: /^:::callout(?: ([^\n]*))?$/,
-  regExpEnd: /^:::$/,
+  regExpStart: /^:::callout(?: ([^\n]*\S))?$/,
+  regExpEnd: { optional: true, regExp: /^:::$/ },
   startPrefix: ":::callout",
   argSeparator: " ",
   endMarker: ":::",
@@ -167,7 +180,7 @@ export const HIGHLIGHT_TRANSFORMER = createDsfrContainerTransformer({
   createNode: (arg) => new HighlightNode(arg),
   getArg: () => "",
   regExpStart: /^:::highlight$/,
-  regExpEnd: /^:::$/,
+  regExpEnd: { optional: true, regExp: /^:::$/ },
   startPrefix: ":::highlight",
   argSeparator: " ",
   endMarker: ":::",
@@ -180,8 +193,8 @@ export const QUOTE_TRANSFORMER = createDsfrContainerTransformer({
   nodeClass: QuoteNode,
   createNode: (arg) => new QuoteNode(arg),
   getArg: (n) => n.getArg(), // URL de l'image
-  regExpStart: /^:::quote(?: ([^\n]*))?$/,
-  regExpEnd: /^:::$/,
+  regExpStart: /^:::quote(?: ([^\n]*\S))?$/,
+  regExpEnd: { optional: true, regExp: /^:::$/ },
   startPrefix: ":::quote",
   argSeparator: " ",
   endMarker: ":::",
@@ -194,8 +207,8 @@ export const ACCORDION_TRANSFORMER = createDsfrContainerTransformer({
   nodeClass: AccordionNode,
   createNode: (arg) => new AccordionNode(arg),
   getArg: () => "",
-  regExpStart: /^\?\?\? ([^\n]*)$/,
-  regExpEnd: /^\?\?\?$/,
+  regExpStart: /^\?\?\?(?: ([^\n]*\S))?$/,
+  regExpEnd: { optional: true, regExp: /^\?\?\?$/ },
   startPrefix: "???",
   argSeparator: " ",
   endMarker: "???",
