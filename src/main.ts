@@ -2,18 +2,11 @@ import { createEditor, $getRoot, $createParagraphNode } from "lexical";
 import { registerRichText } from "@lexical/rich-text";
 import { ListItemNode, ListNode, registerList } from "@lexical/list";
 
-import { AlertNode, $createAlertNode } from "./nodes/AlertNode";
+import { $createAlertNode } from "./nodes/AlertNode";
 import { $createFilledContainer } from "./utils/container";
-import {
-  AccordionNode,
-  CalloutNode,
-  HighlightNode,
-  QuoteNode,
-} from "./nodes/DsfrContainerNode";
 import { convertFromMarkdown, convertToMarkdown } from "./transformers/dsfrTransformers";
-import { BlockToolsOverlay } from "./ui/blockToolsOverlay";
+import { DSFR_NODES, registerDsfrEditor } from "./extension";
 import { SlashCommandMenu } from "./ui/slashCommandMenu";
-import { registerContainerNavigation } from "./ui/containerNavigation";
 import "./style.css";
 
 const DEMO_MARKDOWN = `Bienvenue dans la démo Lexical × DSFR. Tapez / pour insérer un composant.
@@ -42,7 +35,7 @@ Un paragraphe après les composants.`;
 
 const editor = createEditor({
   namespace: "lexical-dsfr-poc",
-  nodes: [AlertNode, CalloutNode, HighlightNode, QuoteNode, AccordionNode, ListNode, ListItemNode],
+  nodes: [...DSFR_NODES, ListNode, ListItemNode],
   onError: (error) => console.error(error),
 });
 
@@ -51,12 +44,11 @@ editor.setRootElement(editorEl);
 
 registerRichText(editor);
 registerList(editor);
-const removeContainerNav = registerContainerNavigation(editor);
-const overlay = new BlockToolsOverlay(editor);
+// Phase register de DSFR_EXTENSION, appelée à la main ici (éditeur vanilla)
+const removeDsfr = registerDsfrEditor(editor);
 const slashMenu = new SlashCommandMenu(editor);
 window.addEventListener("beforeunload", () => {
-  removeContainerNav();
-  overlay.dispose();
+  removeDsfr();
   slashMenu.dispose();
 });
 
